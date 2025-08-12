@@ -1,0 +1,41 @@
+seed: 42
+
+project:
+  output_dir: outputs
+  experiment_name: horn_cnn
+
+data:
+  train_csv: /ABSOLUTE/PATH/TO/train.csv
+  val_csv: /ABSOLUTE/PATH/TO/val.csv
+  labels: {pass: 0, fail: 1}
+  target_length: 16000  # samples (e.g., 1s at 16kHz)
+  normalize: true
+  standardize: true
+  augment: true
+
+model:
+  in_channels: 1
+  base_channels: 32
+  channel_multipliers: [1, 2, 4, 8]
+  kernel_size: 7
+  dropout: 0.2
+  use_squeeze_excitation: true
+  use_temporal_attention: true
+  num_classes: 2
+
+training:
+  batch_size: 64
+  num_workers: 4
+  num_epochs: 40
+  learning_rate: 3.0e-4
+  weight_decay: 1.0e-4
+  optimizer: adamw
+  mixed_precision: true
+  gradient_clip_norm: 5.0
+  scheduler:
+    name: cosine
+    warmup_epochs: 2
+  class_weights: null   # e.g., [1.0, 2.0] if classes are imbalanced
+  early_stopping_patience: 8
+  best_metric: auroc     # or accuracy
+  threshold: 0.5
